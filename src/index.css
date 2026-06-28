@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Шыны эффекті (жеңіл) */
+  .glass {
+    @apply bg-surface/90 backdrop-blur-sm border border-border;
+  }
+  /* Карточка — жұмсақ көлеңкемен (шынайы, glow жоқ) */
+  .card {
+    @apply bg-surface border border-border rounded-card shadow-card;
+  }
+  /* Негізгі батырма — жасыл, жұмсақ */
+  .btn-primary {
+    @apply bg-accent-green text-white rounded-btn px-4 py-2 font-medium transition-all hover:brightness-105 shadow-soft disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  /* Екінші батырма */
+  .btn-ghost {
+    @apply bg-surface-2 text-text-secondary rounded-btn px-4 py-2 font-medium transition-all hover:text-text-primary hover:bg-border;
+  }
+}
+
+/* Скроллбар стилі — жеңіл */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F0F4F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1DAD3;
+  border-radius: 5px;
+  border: 2px solid #F0F4F1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #16A34A;
+}
